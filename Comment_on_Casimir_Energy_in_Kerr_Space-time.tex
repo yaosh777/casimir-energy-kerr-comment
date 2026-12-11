@@ -1,7 +1,6 @@
-% PRD manuscript prepared with the official APS REVTeX 4.2 class.
-% Compile with: pdflatex PRD_Comment; bibtex PRD_Comment;
-%               pdflatex PRD_Comment; pdflatex PRD_Comment.
-% Standard textcase package (LPPL), used only if it is not installed.
+% Physical Review D manuscript (REVTeX 4.2).
+% Build with latexmk -pdf Comment_on_Casimir_Energy_in_Kerr_Space-time.tex.
+% Embedded textcase fallback is used when the package is unavailable.
 \begin{filecontents*}[noheader]{textcase.sty}
 %%
 %% This is file `textcase.sty',
@@ -114,18 +113,25 @@
 \author{Shaohui Yao}
 \email{yaosh77@qq.com}
 \affiliation{College of Physics, Nanjing University of Aeronautics and Astronautics, Nanjing, China}
-\date{November 6, 2026}
+\date{December 11, 2026}
 
 \begin{abstract}
-In F.~Sorge [Phys.\ Rev.\ D \textbf{90}, 084050 (2014)], the author derived the mean vacuum energy density of a massless scalar field in a Casimir cavity moving along a circular equatorial orbit around a Kerr black hole. We show that, within the constant-metric approximation adopted in that work, the additional correction factor in the result arises entirely from using an induced metric and a unit normal associated with different Cauchy surfaces in the Klein-Gordon inner product. Correcting this inconsistency yields the energy density of a stationary cavity in Minkowski spacetime. We calculate the induced metric and the unit normal for each of the two Cauchy surfaces associated with the quantities used in the original paper, and show that both choices yield the same energy density.
+In F. Sorge [Phys. Rev. D 90, 084050 (2014)], the author derived the mean vacuum energy density of a massless scalar field in a Casimir cavity moving along a circular equatorial orbit around a Kerr black hole. We point out that this result, given in Eq. (52), is incorrect. Within the constant-metric approximation adopted in that work, the additional correction factor in the result arises entirely from using an induced metric and a unit normal associated with different hypersurfaces in the Klein-Gordon inner product. Correcting this inconsistency yields the energy density of a stationary cavity in Minkowski spacetime. We calculate the induced metric and the unit normal for each of the two hypersurfaces associated with the quantities used in the original paper, and show that both choices yield the same corrected result.
 \end{abstract}
 
 \maketitle
 
+\section{Introduction}
+\label{sec:introduction}
+
+In Ref.~\cite{Sorge2014}, the author considered two parallel plates moving along a circular equatorial orbit around a Kerr black hole, hereafter also referred to as a Casimir cavity, and calculated the mean vacuum energy density of a massless scalar field inside the cavity. By treating the metric components inside the cavity as constants, the author obtained Eq.~(52) of the original paper, which contains an additional factor that depends on the orbital angular velocity of the cavity and the Kerr metric parameters. The paper interprets this factor as a combined effect of spacetime geometry and the cavity's orbital motion that reduces the magnitude of the Casimir energy density measured by an observer comoving with the cavity.
+
+In Sec.~\ref{sec:normalization}, we show that this factor arises from an inconsistency in the mode normalization. The Klein-Gordon inner product combines the determinant of the induced metric on one hypersurface with the unit normal to another. Using the determinant and unit normal for either hypersurface consistently gives the same corrected result, the renormalized vacuum energy density of a stationary cavity in Minkowski spacetime. In Sec.~\ref{sec:geometry}, we give a geometric explanation of this result. Within the constant-metric approximation, a linear coordinate transformation puts the metric in standard Minkowski form and preserves the boundary conditions of a cavity at rest in an inertial frame.
+
 \section{Normalization in the Klein-Gordon Inner Product}
 \label{sec:normalization}
 
-In Ref.~\cite{Sorge2014}, the author considered two parallel plates moving along a circular equatorial orbit around a Kerr black hole, hereafter also referred to as a Casimir cavity, and calculated the mean vacuum energy density of a massless scalar field inside the cavity. The calculation uses the constant-metric approximation, under which the Klein-Gordon equation becomes 
+The calculation uses the constant-metric approximation, under which the Klein-Gordon equation becomes 
 \begin{equation}
 \label{eq:kg}
 \hat{g}^{\mu\nu}\partial_{\mu}\partial_{\nu}\Psi=0.
@@ -142,18 +148,18 @@ In Ref.~\cite{Sorge2014}, the author considered two parallel plates moving along
 \end{equation}
 
 
-All quantities entering this calculation must refer to the same Cauchy surface. However, the determinant of the induced metric and the unit normal used in the original paper are, respectively, 
+All quantities entering this calculation must refer to the same hypersurface. However, the determinant of the induced metric and the unit normal used in the original paper are, respectively, 
 \begin{equation}
 \label{eq:mixed-data}
 \hat{g}_{\tilde{S}}=\frac{\hat{g}}{\hat{g}_{tt}},\ n^{\mu}_{S}=r\sqrt{\frac{\Delta}{A}}\left(\frac{A}{\Delta r^{2}},\frac{A}{\Delta r}\left(\omega_{d}-\Omega\right),0,0\right).
 \end{equation}
- (The original paper actually uses $-\hat{g}/\hat{g}_{tt}$ for the determinant of the induced metric, which gives the same volume factor $\sqrt{-\hat{g}/\hat{g}_{tt}}$ as used here.) These quantities correspond to two different Cauchy surfaces, respectively: 
+ (The original paper actually uses $-\hat{g}/\hat{g}_{tt}$ for the determinant of the induced metric, which gives the same volume factor $\sqrt{-\hat{g}/\hat{g}_{tt}}$ as used here.) These quantities correspond to two different hypersurfaces, respectively: 
 \begin{equation}
 \label{eq:surfaces}
 d\tilde{t}=dt+\frac{\hat{g}_{tx}}{\hat{g}_{tt}}dx=0,\ dt=0.
 \end{equation}
 
-Specifically, $\hat{g}_{\tilde{S}}$ is associated with the Cauchy surface obtained from the transformed line element 
+Specifically, $\hat{g}_{\tilde{S}}$ is associated with the hypersurface obtained from the transformed line element 
 \begin{equation}
 \label{eq:metric}
 \begin{aligned}
@@ -162,7 +168,7 @@ ds^{2} &=\hat{g}_{tt}dt^{2}+2\hat{g}_{tx}dtdx+\hat{g}_{xx}dx^{2}+\hat{g}_{yy}dy^
 &\quad +\hat{g}_{yy}dy^{2}+\hat{g}_{zz}dz^{2}
 \end{aligned}
 \end{equation}
- by setting $d\tilde{t}=dt+\frac{\hat{g}_{tx}}{\hat{g}_{tt}}dx=0$, namely $\tilde{S}$ ($\tilde{t}=\text{constant}$). This Cauchy surface is orthogonal to the four-velocity of a local observer comoving with the cavity. The induced metric matrix on $\tilde{S}$ is 
+ by setting $d\tilde{t}=dt+\frac{\hat{g}_{tx}}{\hat{g}_{tt}}dx=0$, namely $\tilde{S}$ ($\tilde{t}=\text{constant}$). This hypersurface is orthogonal to the four-velocity of a local observer comoving with the cavity. The induced metric matrix on $\tilde{S}$ is 
 \begin{equation}
 \label{eq:induced-metric}
 \hat{g}_{\tilde{S},ij}=\begin{pmatrix}\hat{g}_{xx}-\frac{\hat{g}^{2}_{tx}}{\hat{g}_{tt}} & 0 & 0\\
@@ -182,7 +188,7 @@ ds^{2} &=\hat{g}_{tt}dt^{2}+2\hat{g}_{tx}dtdx+\hat{g}_{xx}dx^{2}+\hat{g}_{yy}dy^
 \end{equation}
 
 
-The unit normal $n^{\mu}_{S}$, on the other hand, corresponds to the Cauchy surface obtained by setting $dt=0$, namely $S$ ($t=\text{constant}$). Direct calculation gives the induced metric determinant and the unit normal for $\tilde{S}$ and $S$, respectively, as 
+The unit normal $n^{\mu}_{S}$, on the other hand, corresponds to the hypersurface obtained by setting $dt=0$, namely $S$ ($t=\text{constant}$). Direct calculation gives the induced metric determinant and the unit normal for $\tilde{S}$ and $S$, respectively, as 
 \begin{equation}
 \label{eq:tilde-s-data}
 \begin{aligned}
@@ -199,9 +205,9 @@ n^{\mu}_{S} & =r\sqrt{\frac{\Delta}{A}}\left(\frac{A}{\Delta r^{2}},\frac{A}{\De
 \end{aligned}
 \end{equation}
 
-Detailed derivations of these results, as well as those below, are provided in Ref.~\cite{Yao2026}.
+Detailed derivations of these results, as well as those below, are provided in Ref.~\cite{Yao2026}. The main details of these derivations are given in the Appendix.
 
-For each of the two Cauchy surfaces, substituting the quantum field mode solution 
+For each of the two hypersurfaces, substituting the quantum field mode solution 
 \begin{equation}
 \label{eq:mode}
 u_{n}=\tilde{N}_{n}e^{-i\omega_{n}t}e^{i\vec{k}_{\bot}\cdot\vec{x}_{\bot}}e^{-i\beta_{n}x}\sin\left(\frac{n\pi}{L}x\right)
@@ -212,6 +218,26 @@ u_{n}=\tilde{N}_{n}e^{-i\omega_{n}t}e^{i\vec{k}_{\bot}\cdot\vec{x}_{\bot}}e^{-i\
 \tilde{N}^{2}_{n}=\frac{1}{\left(2\pi\right)^{2}L\omega_{n}C^{2}\left(\Omega\right)}.
 \end{equation}
 
+
+Equation~\eqref{eq:mode} is written in the coordinates $(t,x,y,z)$. Note that
+\[
+\begin{aligned}
+\beta_{n}
+&=\frac{\omega_{n}C^{2}\left(\Omega\right)A}{r^{3}}
+\left(\omega_{d}-\Omega\right)\\
+&=\omega_{n}\frac{\hat{g}_{tx}}{\hat{g}_{tt}},
+\end{aligned}
+\]
+where $\hat{g}_{tt}=C^{-2}\left(\Omega\right)$ and
+$\hat{g}_{tx}=-A\left(\Omega-\omega_{d}\right)/r^{3}$. It follows that
+\[
+\begin{aligned}
+e^{-i\omega_{n}t}e^{-i\beta_{n}x}
+&=e^{-i\omega_{n}\left(t+\frac{\hat{g}_{tx}}{\hat{g}_{tt}}x\right)}\\
+&=e^{-i\omega_{n}\tilde{t}}.
+\end{aligned}
+\]
+Thus, in the coordinates $(\tilde{t},x,y,z)$, the explicit spatial phase factor is absorbed into the temporal phase factor, and the field modes take the same form as those of a stationary cavity in Minkowski spacetime.
 
 By contrast, the expression in Ref.~\cite{Sorge2014} is 
 \begin{equation}
@@ -291,6 +317,189 @@ This can be understood in two ways. First, in a coordinate system at rest relati
 
 In the present analysis, adopting the constant-metric approximation allows a transformation to the standard Minkowski form of the metric, while time-independent boundary conditions similar to those for plates at rest in an inertial frame are still imposed. This clearly describes the physical situation of stationary parallel plates, rather than that of parallel plates in circular motion.
 
+\appendix
+\section{Klein-Gordon Inner Product, Normalization Condition, and Integration Constants}
+\label{app:normalization}
+
+\subsection{Geometry of the hypersurface \texorpdfstring{$S$}{S}}
+
+On $S$ ($dt=0$, $t=\text{constant}$), the induced metric is given by
+\[
+h_{\mu\nu}=g_{\mu\nu}-n_{\mu}n_{\nu},\qquad n^{\mu}n_{\mu}=1.
+\]
+The normal covector is proportional to $\partial_{\mu}t=(1,0,0,0)$. Write the future-directed unit normal in covector form as
+\[
+n_{\mu}=(C,0,0,0),
+\]
+where $C$ is a normalization constant to be determined. The unit-norm condition $n^{\mu}n_{\mu}=1$ gives the corresponding vector in the tangent space,
+\[
+\begin{aligned}
+n^{\mu} &=\hat{g}^{\mu\nu}n_{\nu}\\
+&=r\sqrt{\frac{\Delta}{A}}
+\left(\frac{A}{\Delta r^{2}},
+\frac{A}{\Delta r}\left(\omega_{d}-\Omega\right),0,0\right).
+\end{aligned}
+\]
+Both $n_{t}$ and $n^{t}$ are positive, corresponding to the future-directed choice.
+
+Using
+\[
+\begin{aligned}
+\hat{g}_{S,\mu\nu}
+&=\hat{g}_{\mu\nu}-n_{\mu}n_{\nu}\\
+&=\hat{g}_{\mu\nu}
+-\left(r\sqrt{\frac{\Delta}{A}}\right)^{2}\delta_{\mu t}\delta_{\nu t},
+\end{aligned}
+\]
+we obtain the induced metric on $S$,
+\[
+\hat{g}_{S,ij}=\hat{g}_{ij}
+=\begin{pmatrix}
+\hat{g}_{xx} & 0 & 0\\
+0 & \hat{g}_{yy} & 0\\
+0 & 0 & \hat{g}_{zz}
+\end{pmatrix}.
+\]
+The induced metric can also be obtained by setting $dt=0$. Its determinant is
+\[
+\hat{g}_{S}=\hat{g}_{xx}\cdot\hat{g}_{yy}\cdot\hat{g}_{zz}
+=-\frac{A}{\Delta r^{2}}.
+\]
+
+\subsection{Geometry of the hypersurface \texorpdfstring{$\tilde{S}$}{S tilde}}
+
+The metric components are treated as constant, so the differential
+$d\tilde{t}=dt+(\hat{g}_{tx}/\hat{g}_{tt})dx$ integrates to
+$\tilde{t}=t+(\hat{g}_{tx}/\hat{g}_{tt})x+\text{constant}$.
+On $\tilde{S}$ ($d\tilde{t}=0$, $\tilde{t}=\text{constant}$), the normal covector is proportional to
+$\partial_{\mu}\tilde{t}=(1,\hat{g}_{tx}/\hat{g}_{tt},0,0)$. Write the future-directed unit normal in covector form as
+\[
+n_{\mu}=\tilde{C}\left(1,\frac{\hat{g}_{tx}}{\hat{g}_{tt}},0,0\right),
+\]
+where $\tilde{C}$ is a normalization constant to be determined. The unit-norm condition $n_{\mu}n^{\mu}=1$ gives the corresponding vector in the tangent space,
+\[
+n^{\mu}=\hat{g}^{\mu\nu}n_{\nu}
+=C\left(\Omega\right)\left(1,0,0,0\right).
+\]
+Both $n_{t}$ and $n^{t}$ are positive, corresponding to the future-directed choice.
+
+The four-dimensional line element is
+\[
+\begin{aligned}
+ds^{2}&=\hat{g}_{tt}\left(dt+\frac{\hat{g}_{tx}}{\hat{g}_{tt}}dx\right)^{2}
++\left(\hat{g}_{xx}-\frac{\hat{g}^{2}_{tx}}{\hat{g}_{tt}}\right)dx^{2}\\
+&\quad+\hat{g}_{yy}dy^{2}+\hat{g}_{zz}dz^{2}.
+\end{aligned}
+\]
+The coordinate transformation $d\tilde{t}=dt+(\hat{g}_{tx}/\hat{g}_{tt})dx$ diagonalizes the metric. Setting $d\tilde{t}=0$ gives the induced metric on $\tilde{S}$,
+\[
+\hat{g}_{\tilde{S},ij}=\begin{pmatrix}
+\hat{g}_{xx}-\dfrac{\hat{g}^{2}_{tx}}{\hat{g}_{tt}} & 0 & 0\\
+0 & \hat{g}_{yy} & 0\\
+0 & 0 & \hat{g}_{zz}
+\end{pmatrix}.
+\]
+Its determinant is
+\[
+\hat{g}_{\tilde{S}}=\frac{\hat{g}}{\hat{g}_{tt}}
+=-C^{2}\left(\Omega\right),
+\]
+where
+\[
+\hat{g}=\det\left(\hat{g}_{\mu\nu}\right)
+=\left(\hat{g}_{tt}\hat{g}_{xx}-\hat{g}^{2}_{tx}\right)
+\times\hat{g}_{yy}\times\hat{g}_{zz}=-1.
+\]
+
+Ref.~\cite{Sorge2014} uses $\hat{g}_{S}=-\hat{g}/\hat{g}_{tt}$ for the hypersurface denoted here by $\tilde{S}$. The original paper uses the $(+,-,-,-)$ signature. For the spatial part, $(-1)\times(-1)\times(-1)=-1$, so the determinant of the spatial metric is negative. The radicand in the spatial volume element must be nonnegative, which requires a minus sign. The volume element on $\tilde{S}$ is thus $\sqrt{-\hat{g}_{\tilde{S}}}\,d\tilde{S}$.
+
+\subsection{Application of the Klein-Gordon inner product and normalization condition}
+
+Different field modes satisfy the normalization condition
+\[
+\begin{aligned}
+\langle u_{n},u_{m}\rangle
+&=i\int_{S}\left[\left(\partial_{\mu}u_{n}\right)u^{*}_{m}
+-u_{n}\left(\partial_{\mu}u^{*}_{m}\right)\right]
+\sqrt{-\hat{g}_{S}}n^{\mu}dS\\
+&=\delta^{(2)}\left(\vec{k}_{\bot,n}-\vec{k}_{\bot,m}\right)\delta_{mn}.
+\end{aligned}
+\]
+
+\subsubsection{Results for \texorpdfstring{$S$}{S}}
+
+For the hypersurface $S$, write $u_{n}=F_{n}\sin(n\pi x/L)$. The inner product is
+\[
+\begin{aligned}
+\langle u_{n},u_{m}\rangle
+&=i\int_{S}[-i(\omega_{n}+\omega_{m})u_{n}u^{*}_{m}]
+  \sqrt{-\hat{g}_{S}}\,n^{t}dS\\
+&\quad+i\int_{S}[-i(\beta_{n}+\beta_{m})u_{n}u^{*}_{m}]
+  \sqrt{-\hat{g}_{S}}\,n^{x}dS\\
+&\quad+i\int_{S}J_{nm}\sqrt{-\hat{g}_{S}}\,n^{x}dS,
+\end{aligned}
+\]
+where
+\[
+\begin{aligned}
+J_{nm}
+&=\frac{n\pi}{L}\cos\!\bigl(n\pi x/L\bigr)F_{n}u^{*}_{m}\\
+&\quad-\frac{m\pi}{L}\cos\!\bigl(m\pi x/L\bigr)F^{*}_{m}u_{n},
+\end{aligned}
+\]
+and
+\[
+\begin{aligned}
+&\int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty}
+ e^{i(\vec{k}_{\bot,n}-\vec{k}_{\bot,m})\cdot\vec{x}_{\bot}}\,dy\,dz\\
+&\qquad=(2\pi)^{2}\delta^{(2)}
+\left(\vec{k}_{\bot,n}-\vec{k}_{\bot,m}\right).
+\end{aligned}
+\]
+Applying the normalization condition in Eq.~\eqref{eq:normalization} gives
+\[
+\begin{aligned}
+&2\omega_{n}\sqrt{-\hat{g}_{S}}n^{t}\tilde{N}^{2}_{n}
+    \frac{L}{2}(2\pi)^{2}\\
+&\quad+2\beta_{n}\sqrt{-\hat{g}_{S}}n^{x}\tilde{N}^{2}_{n}
+    \frac{L}{2}(2\pi)^{2}=1,
+\end{aligned}
+\]
+and hence
+\[
+\tilde{N}^{2}_{n}=\frac{1}{(2\pi)^{2}L\omega_{n}C^{2}(\Omega)},
+\]
+where
+\[
+C\left(\Omega\right)=\left\{
+\frac{\Delta r^{2}}{A}
+\left[1-\frac{A^{2}}{\Delta r^{4}}\left(\Omega-\omega_{d}\right)^{2}\right]
+\right\}^{-1/2}.
+\]
+
+\subsubsection{Results for \texorpdfstring{$\tilde{S}$}{S tilde}}
+
+For the hypersurface $\tilde{S}$, the inner product is
+\[
+\begin{aligned}
+\langle u_{n},u_{m}\rangle
+&=i\int_{\tilde{S}}[-i(\omega_{n}+\omega_{m})u_{n}u^{*}_{m}]\\
+&\qquad\times\sqrt{-\hat{g}_{\tilde{S}}}\,n^{t}d\tilde{S}.
+\end{aligned}
+\]
+Applying Eq.~\eqref{eq:normalization} gives
+\[
+2\omega_{n}\sqrt{-\hat{g}_{\tilde{S}}}n^{t}\tilde{N}^{2}_{n}
+\frac{L}{2}(2\pi)^{2}=1,
+\]
+and hence
+\[
+\tilde{N}^{2}_{n}=\frac{1}{(2\pi)^{2}L\omega_{n}C^{2}(\Omega)}.
+\]
+
+
+% Keep the references in the current column after the appendix.
+\renewcommand{\bibsection}{\section*{References}}
 % Include the bibliography style control entry.
 \nocite{*}
 \bibliographystyle{apsrev4-2}
